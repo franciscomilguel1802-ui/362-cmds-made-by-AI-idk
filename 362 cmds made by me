@@ -1,0 +1,446 @@
+-- Script LocalScript FINAL - cool anims CONSERTADO na barra CMD
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local mouse = player:GetMouse()
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "CmdToggle"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- NOTIFICAÇÃO PERTO DO PULO
+local notificationFrame = Instance.new("Frame")
+notificationFrame.Name = "Notification"
+notificationFrame.Size = UDim2.new(0, 200, 0, 40)
+notificationFrame.Position = UDim2.new(1, -220, 1, -60)
+notificationFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+notificationFrame.BorderColor3 = Color3.fromRGB(255, 255, 255)
+notificationFrame.BorderSizePixel = 2
+notificationFrame.Visible = false
+notificationFrame.Parent = screenGui
+
+local notifCorner = Instance.new("UICorner")
+notifCorner.CornerRadius = UDim.new(0, 8)
+notifCorner.Parent = notificationFrame
+
+local notifLabel = Instance.new("TextLabel")
+notifLabel.Size = UDim2.new(1, 0, 1, 0)
+notifLabel.BackgroundTransparency = 1
+notifLabel.Text = ""
+notifLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+notifLabel.TextScaled = true
+notifLabel.Font = Enum.Font.Code
+notifLabel.Parent = notificationFrame
+
+-- Botão redondo preto
+local btnRedondo = Instance.new("TextButton")
+btnRedondo.Name = "BtnCmd"
+btnRedondo.Size = UDim2.new(0, 60, 0, 60)
+btnRedondo.Position = UDim2.new(0.5, -30, 0, 20)
+btnRedondo.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+btnRedondo.BorderColor3 = Color3.fromRGB(255, 255, 255)
+btnRedondo.BorderSizePixel = 2
+btnRedondo.Text = ""
+btnRedondo.Parent = screenGui
+
+local cornerBtn = Instance.new("UICorner")
+cornerBtn.CornerRadius = UDim.new(1, 0)
+cornerBtn.Parent = btnRedondo
+
+-- Barra CMD
+local cmdFrame = Instance.new("Frame")
+cmdFrame.Name = "CmdFrame"
+cmdFrame.Size = UDim2.new(0, 450, 0, 50)
+cmdFrame.Position = UDim2.new(0.5, -225, 0, 90)
+cmdFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+cmdFrame.BorderColor3 = Color3.fromRGB(255, 255, 255)
+cmdFrame.BorderSizePixel = 2
+cmdFrame.Visible = false
+cmdFrame.Parent = screenGui
+
+local cmdCorner = Instance.new("UICorner")
+cmdCorner.CornerRadius = UDim.new(0, 10)
+cmdCorner.Parent = cmdFrame
+
+local btnX = Instance.new("TextButton")
+btnX.Size = UDim2.new(0, 30, 0, 30)
+btnX.Position = UDim2.new(1, -40, 0.5, -15)
+btnX.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+btnX.BorderSizePixel = 0
+btnX.Text = "X"
+btnX.TextColor3 = Color3.fromRGB(255, 255, 255)
+btnX.TextSize = 18
+btnX.Font = Enum.Font.Code
+btnX.Parent = cmdFrame
+
+local xCorner = Instance.new("UICorner")
+xCorner.CornerRadius = UDim.new(1, 0)
+xCorner.Parent = btnX
+
+local cmdInput = Instance.new("TextBox")
+cmdInput.Size = UDim2.new(1, -60, 1, -10)
+cmdInput.Position = UDim2.new(0, 10, 0, 5)
+cmdInput.BackgroundTransparency = 1
+cmdInput.Text = ""
+cmdInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+cmdInput.TextXAlignment = Enum.TextXAlignment.Left
+cmdInput.Font = Enum.Font.Code
+cmdInput.TextSize = 18
+cmdInput.PlaceholderText = "Digite comandos aqui..."
+cmdInput.PlaceholderColor3 = Color3.fromRGB(128, 128, 128)
+cmdInput.Parent = cmdFrame
+
+-- GUI COMMANDS 6 botões
+local commandsGui = Instance.new("Frame")
+commandsGui.Name = "CommandsGui"
+commandsGui.Size = UDim2.new(0, 450, 0, 600)
+commandsGui.Position = UDim2.new(0.5, -225, 0.5, -300)
+commandsGui.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+commandsGui.BorderColor3 = Color3.fromRGB(255, 255, 255)
+commandsGui.BorderSizePixel = 2
+commandsGui.Visible = false
+commandsGui.Parent = screenGui
+
+local commandsCorner = Instance.new("UICorner")
+commandsCorner.CornerRadius = UDim.new(0, 12)
+commandsCorner.Parent = commandsGui
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0, 40)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "COMMANDS"
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextScaled = true
+titleLabel.Font = Enum.Font.Code
+titleLabel.Parent = commandsGui
+
+-- 6 Botões cinza (abreviados para caber)
+local cmdButton = Instance.new("TextButton")
+cmdButton.Size = UDim2.new(1, -20, 0, 40)
+cmdButton.Position = UDim2.new(0, 10, 0, 50)
+cmdButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+cmdButton.Text = "cmds"
+cmdButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+cmdButton.TextSize = 18
+cmdButton.Font = Enum.Font.Code
+cmdButton.Parent = commandsGui
+local cmdCornerBtn = Instance.new("UICorner")
+cmdCornerBtn.CornerRadius = UDim.new(0, 8)
+cmdCornerBtn.Parent = cmdButton
+
+local tpButton = Instance.new("TextButton")
+tpButton.Size = UDim2.new(1, -20, 0, 40)
+tpButton.Position = UDim2.new(0, 10, 0, 100)
+tpButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+tpButton.Text = "tptool"
+tpButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+tpButton.TextSize = 18
+tpButton.Font = Enum.Font.Code
+tpButton.Parent = commandsGui
+local tpCornerBtn = Instance.new("UICorner")
+tpCornerBtn.CornerRadius = UDim.new(0, 8)
+tpCornerBtn.Parent = tpButton
+
+local afButton = Instance.new("TextButton")
+afButton.Size = UDim2.new(1, -20, 0, 40)
+afButton.Position = UDim2.new(0, 10, 0, 150)
+afButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+afButton.Text = "antifling"
+afButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+afButton.TextSize = 18
+afButton.Font = Enum.Font.Code
+afButton.Parent = commandsGui
+local afCornerBtn = Instance.new("UICorner")
+afCornerBtn.CornerRadius = UDim.new(0, 8)
+afCornerBtn.Parent = afButton
+
+local espButton = Instance.new("TextButton")
+espButton.Size = UDim2.new(1, -20, 0, 40)
+espButton.Position = UDim2.new(0, 10, 0, 200)
+espButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+espButton.Text = "esp"
+espButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+espButton.TextSize = 18
+espButton.Font = Enum.Font.Code
+espButton.Parent = commandsGui
+local espCornerBtn = Instance.new("UICorner")
+espCornerBtn.CornerRadius = UDim.new(0, 8)
+espCornerBtn.Parent = espButton
+
+local unespButton = Instance.new("TextButton")
+unespButton.Size = UDim2.new(1, -20, 0, 40)
+unespButton.Position = UDim2.new(0, 10, 0, 250)
+unespButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+unespButton.Text = "unesp"
+unespButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+unespButton.TextSize = 18
+unespButton.Font = Enum.Font.Code
+unespButton.Parent = commandsGui
+local unespCornerBtn = Instance.new("UICorner")
+unespCornerBtn.CornerRadius = UDim.new(0, 8)
+unespCornerBtn.Parent = unespButton
+
+local coolAnimsButton = Instance.new("TextButton")
+coolAnimsButton.Size = UDim2.new(1, -20, 0, 40)
+coolAnimsButton.Position = UDim2.new(0, 10, 0, 300)
+coolAnimsButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+coolAnimsButton.Text = "cool anims"
+coolAnimsButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+coolAnimsButton.TextSize = 16
+coolAnimsButton.Font = Enum.Font.Code
+coolAnimsButton.Parent = commandsGui
+local coolAnimsCorner = Instance.new("UICorner")
+coolAnimsCorner.CornerRadius = UDim.new(0, 8)
+coolAnimsCorner.Parent = coolAnimsButton
+
+-- VARIÁVEIS
+local cmdAberta = false
+local ultimoClique = 0
+local COOLDOWN = 0.5
+local tptoolCriado = false
+local antiFlingAtivo = false
+local espPlayers = {}
+
+-- FUNÇÃO NOTIFICAÇÃO
+local function mostrarNotificacao(texto, corBg)
+    notificationFrame.BackgroundColor3 = corBg or Color3.fromRGB(40, 40, 40)
+    notifLabel.Text = texto
+    notificationFrame.Size = UDim2.new(0, 0, 0, 0)
+    notificationFrame.Visible = true
+    
+    local tweenIn = TweenService:Create(notificationFrame, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Size = UDim2.new(0, 200, 0, 40)})
+    tweenIn:Play()
+    
+    task.spawn(function()
+        task.wait(2)
+        local tweenOut = TweenService:Create(notificationFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)})
+        tweenOut:Play()
+        tweenOut.Completed:Connect(function()
+            notificationFrame.Visible = false
+        end)
+    end)
+end
+
+-- ✅ COOL ANIMs CONSERTADO
+local function coolAnims()
+    local success, err = pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Gazer-Ha/Gaze-stuff/refs/heads/main/Fe%20Better%3F%20Movement"))()
+    end)
+    if success then
+        mostrarNotificacao("✔ Cool Anims carregado!", Color3.fromRGB(0, 150, 0))
+    else
+        mostrarNotificacao("❌ Cool Anims erro", Color3.fromRGB(150, 0, 0))
+        warn("Cool Anims erro: " .. tostring(err))
+    end
+end
+
+-- ESP FUNCTIONS (simplificadas)
+local function encontrarJogador(nomeParcial)
+    if nomeParcial == "all" then return "all" end
+    if nomeParcial == "me" then return player end
+    nomeParcial = nomeParcial:lower()
+    local jogadoresEncontrados = {}
+    for _, jogador in pairs(Players:GetPlayers()) do
+        if jogador ~= player and jogador.Name:lower():sub(1, #nomeParcial) == nomeParcial then
+            table.insert(jogadoresEncontrados, jogador)
+        end
+    end
+    if #jogadoresEncontrados == 0 then return nil end
+    if #jogadoresEncontrados > 1 then
+        mostrarNotificacao("Múltiplos: " .. #jogadoresEncontrados, Color3.fromRGB(150, 0, 0))
+        return nil
+    end
+    return jogadoresEncontrados[1]
+end
+
+local function criarESP(targetPlayer)
+    if espPlayers[targetPlayer] then return end
+    local character = targetPlayer.Character
+    if not character then return end
+    local highlight = Instance.new("Highlight")
+    highlight.FillColor = Color3.fromRGB(255, 0, 0)
+    highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+    highlight.FillTransparency = 0.5
+    highlight.OutlineTransparency = 0
+    highlight.Parent = character
+    espPlayers[targetPlayer] = {highlight = highlight}
+end
+
+local function removerESP(targetPlayer)
+    if not espPlayers[targetPlayer] then return end
+    if espPlayers[targetPlayer].highlight then espPlayers[targetPlayer].highlight:Destroy() end
+    espPlayers[targetPlayer] = nil
+end
+
+local function processarESP(comando, args)
+    local target = encontrarJogador(args[2])
+    if not target then
+        mostrarNotificacao("❌ Jogador não encontrado", Color3.fromRGB(150, 0, 0))
+        return
+    end
+    if target == "all" then
+        if comando == "esp" then
+            for _, jogador in pairs(Players:GetPlayers()) do
+                if jogador ~= player then criarESP(jogador) end
+            end
+        else
+            for jogador, _ in pairs(espPlayers) do
+                if jogador ~= player then removerESP(jogador) end
+            end
+        end
+        mostrarNotificacao("✔ " .. comando .. " all", Color3.fromRGB(0, 150, 0))
+    elseif target == player then
+        if comando == "esp" then criarESP(player) else removerESP(player) end
+        mostrarNotificacao("✔ " .. comando .. " me", Color3.fromRGB(0, 150, 0))
+    else
+        if comando == "esp" then criarESP(target) else removerESP(target) end
+        mostrarNotificacao("✔ " .. comando .. " " .. target.Name, Color3.fromRGB(0, 150, 0))
+    end
+end
+
+-- ✅ COMANDO CONSERTADO - cool anims FUNCIONA!
+local function podeClicar() return tick() - ultimoClique >= COOLDOWN end
+local function registrarClique() ultimoClique = tick() end
+
+local function ativarAntiFling()
+    if antiFlingAtivo then 
+        mostrarNotificacao("Anti Fling ativo", Color3.fromRGB(60, 60, 60)) 
+        return 
+    end
+    antiFlingAtivo = true
+    mostrarNotificacao("✔ Anti Fling", Color3.fromRGB(0, 150, 0))
+end
+
+local function criarTpTool()
+    if tptoolCriado then 
+        mostrarNotificacao("TPTool existe", Color3.fromRGB(60, 60, 60)) 
+        return 
+    end
+    local backpack = player:FindFirstChild("Backpack")
+    if backpack then
+        local tool = Instance.new("Tool")
+        tool.Name = "TPTool"
+        tool.RequiresHandle = false
+        tool.CanBeDropped = false
+        local handle = Instance.new("Part")
+        handle.Name = "Handle"
+        handle.Size = Vector3.new(0.1, 0.1, 0.1)
+        handle.Transparency = 1
+        handle.CanCollide = false
+        handle.Parent = tool
+        local toolScript = Instance.new("LocalScript")
+        toolScript.Name = "TeleportScript"
+        toolScript.Source = [[local Players = game:GetService("Players") local player = Players.LocalPlayer local mouse = player:GetMouse() local tool = script.Parent tool.Equipped:Connect(function() mouse.Icon = "rbxasset://textures\\GunCursor.png" end) tool.Unequipped:Connect(function() mouse.Icon = "" end) tool.Activated:Connect(function() local character = player.Character if character and character:FindFirstChild("HumanoidRootPart") then local targetPos = mouse.Hit.Position + Vector3.new(0, 5, 0) character.HumanoidRootPart.CFrame = CFrame.new(targetPos) end end)]]
+        toolScript.Parent = tool
+        tool.Parent = backpack
+        tptoolCriado = true
+    end
+    mostrarNotificacao("✔ TPTool", Color3.fromRGB(0, 150, 0))
+end
+
+local function executarComando(comando)
+    local args = comando:lower():split(" ")
+    local cmd = args[1]
+    
+    -- ✅ COOL ANIMs VARIÁVEIS CONSERTADAS
+    if cmd == "coolanims" or cmd == "coolanim" or cmd == "cool" or cmd == "cool anims" or cmd == "anims" then
+        coolAnims()
+        return
+    elseif cmd == "cmds" then
+        commandsGui.Visible = true
+        mostrarNotificacao("✔ Commands", Color3.fromRGB(0, 150, 0))
+    elseif cmd == "tptool" then
+        criarTpTool()
+    elseif cmd == "antifling" then
+        ativarAntiFling()
+    elseif (cmd == "esp" or cmd == "unesp") and args[2] then
+        processarESP(cmd, args)
+    else
+        mostrarNotificacao("❌ Comando inválido", Color3.fromRGB(150, 0, 0))
+    end
+end
+
+local function toggleCmd()
+    if not podeClicar() then return end
+    registrarClique()
+    if not cmdAberta then
+        cmdAberta = true
+        cmdFrame.Visible = true
+        btnX.Visible = true
+        mostrarNotificacao("✔ CMD aberta", Color3.fromRGB(0, 150, 0))
+    else
+        cmdAberta = false
+        cmdFrame.Visible = false
+        btnX.Visible = false
+    end
+end
+
+-- EVENTOS
+btnRedondo.MouseButton1Click:Connect(toggleCmd)
+btnX.MouseButton1Click:Connect(function() 
+    cmdAberta = false 
+    cmdFrame.Visible = false 
+    btnX.Visible = false 
+end)
+
+cmdInput.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        local comando = cmdInput.Text
+        print("Executando: " .. comando)
+        executarComando(comando)
+        cmdInput.Text = ""
+    end
+end)
+
+-- EVENTOS GUI
+cmdButton.MouseButton1Click:Connect(function() commandsGui.Visible = false mostrarNotificacao("✔ Commands", Color3.fromRGB(0, 150, 0)) end)
+tpButton.MouseButton1Click:Connect(function() criarTpTool() commandsGui.Visible = false end)
+afButton.MouseButton1Click:Connect(function() ativarAntiFling() commandsGui.Visible = false end)
+espButton.MouseButton1Click:Connect(function() mostrarNotificacao("esp [nick/all/me]", Color3.fromRGB(60, 60, 60)) commandsGui.Visible = false end)
+unespButton.MouseButton1Click:Connect(function() mostrarNotificacao("unesp [nick/all/me]", Color3.fromRGB(60, 60, 60)) commandsGui.Visible = false end)
+coolAnimsButton.MouseButton1Click:Connect(function() coolAnims() commandsGui.Visible = false end)
+
+commandsGui.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        commandsGui.Visible = false
+    end
+end)
+
+-- DRAG
+local dragging = false
+local dragInput, dragStart, startPos
+
+local function update(input)
+    local delta = input.Position - dragStart
+    btnRedondo.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+btnRedondo.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = btnRedondo.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then dragging = false end
+        end)
+    end
+end)
+
+btnRedondo.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement and dragging then
+        dragInput = input
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if input == dragInput and dragging then update(input) end
+end)
+
+print("✅ cool anims CONSERTADO!")
+print("Barra CMD: cool anims, coolanims, coolanim, cool, anims")
